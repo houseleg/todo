@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="シンプルで使いやすいTODOアプリ - タスク管理、優先度設定、期限管理">
+    <title>TODOアプリ</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <!-- ヘッダー -->
+    <header class="header">
+        <div class="container">
+            <h1 class="header__title">TODOアプリ</h1>
+            <p class="header__subtitle">タスクを整理して、生産性を向上</p>
+        </div>
+    </header>
+
+    <!-- メインコンテンツ -->
+    <main class="main">
+        <div class="container">
+            <!-- タスク追加ボタン -->
+            <div class="add-task-section">
+                <button id="addTaskBtn" class="btn btn--primary btn--large" aria-label="新しいタスクを追加">
+                    <span class="btn__icon">+</span>
+                    <span class="btn__text">タスクを追加</span>
+                </button>
+            </div>
+
+            <!-- フィルター・ソートセクション -->
+            <section class="filters-section">
+                <div class="filters">
+                    <!-- ステータスフィルター -->
+                    <div class="filter-group">
+                        <label class="filter-group__label">表示:</label>
+                        <div class="filter-tabs" id="statusFilters">
+                            <button class="filter-tab filter-tab--active" data-filter="all">すべて</button>
+                            <button class="filter-tab" data-filter="incomplete">進行中</button>
+                            <button class="filter-tab" data-filter="complete">完了</button>
+                        </div>
+                    </div>
+
+                    <!-- カテゴリフィルター -->
+                    <div class="filter-group">
+                        <label class="filter-group__label" for="categoryFilter">カテゴリ:</label>
+                        <select id="categoryFilter" class="filter-select">
+                            <option value="all">すべてのカテゴリ</option>
+                        </select>
+                    </div>
+
+                    <!-- ソート -->
+                    <div class="filter-group">
+                        <label class="filter-group__label" for="sortBy">並び順:</label>
+                        <select id="sortBy" class="filter-select">
+                            <option value="dueDate">期限順</option>
+                            <option value="priority">優先度順</option>
+                            <option value="createdAt">作成日時順</option>
+                            <option value="title">タイトル順</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <!-- タスクリスト -->
+            <section class="tasks-section">
+                <div id="taskList" class="task-list">
+                    <!-- タスクがここに動的に追加されます -->
+                </div>
+
+                <!-- 空状態 -->
+                <div id="emptyState" class="empty-state" style="display: none;">
+                    <div class="empty-state__icon">📝</div>
+                    <h2 class="empty-state__title">タスクがありません</h2>
+                    <p class="empty-state__message">「タスクを追加」ボタンをクリックして、最初のタスクを作成しましょう！</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- タスクフォームモーダル -->
+    <div id="taskFormModal" class="modal" style="display: none;">
+        <div class="modal__overlay"></div>
+        <div class="modal__content">
+            <div class="modal__header">
+                <h2 id="modalTitle" class="modal__title">タスクを追加</h2>
+                <button id="closeModalBtn" class="modal__close" aria-label="閉じる">&times;</button>
+            </div>
+
+            <form id="taskForm" class="task-form">
+                <!-- タスクタイトル -->
+                <div class="form-group">
+                    <label for="taskTitle" class="form-label form-label--required">タスク名</label>
+                    <input
+                        type="text"
+                        id="taskTitle"
+                        name="title"
+                        class="form-input"
+                        placeholder="例: プロジェクトの資料作成"
+                        required
+                        maxlength="100"
+                    >
+                    <span class="form-error" id="titleError"></span>
+                </div>
+
+                <!-- 説明 -->
+                <div class="form-group">
+                    <label for="taskDescription" class="form-label">説明</label>
+                    <textarea
+                        id="taskDescription"
+                        name="description"
+                        class="form-textarea"
+                        placeholder="タスクの詳細を入力..."
+                        rows="3"
+                        maxlength="500"
+                    ></textarea>
+                </div>
+
+                <!-- 優先度 -->
+                <div class="form-group">
+                    <label for="taskPriority" class="form-label">優先度</label>
+                    <select id="taskPriority" name="priority" class="form-select">
+                        <option value="low">低</option>
+                        <option value="medium" selected>中</option>
+                        <option value="high">高</option>
+                    </select>
+                </div>
+
+                <!-- 期限 -->
+                <div class="form-group">
+                    <label for="taskDueDate" class="form-label">期限</label>
+                    <input
+                        type="date"
+                        id="taskDueDate"
+                        name="dueDate"
+                        class="form-input"
+                    >
+                </div>
+
+                <!-- カテゴリ -->
+                <div class="form-group">
+                    <label for="taskCategories" class="form-label">カテゴリ</label>
+                    <input
+                        type="text"
+                        id="taskCategories"
+                        name="categories"
+                        class="form-input"
+                        placeholder="カンマ区切りで入力（例: 仕事, 緊急）"
+                    >
+                    <small class="form-hint">複数のカテゴリをカンマで区切って入力できます</small>
+                    <div id="categorySuggestions" class="category-suggestions"></div>
+                </div>
+
+                <!-- フォームアクション -->
+                <div class="form-actions">
+                    <button type="button" id="cancelBtn" class="btn btn--secondary">キャンセル</button>
+                    <button type="submit" id="submitBtn" class="btn btn--primary">追加</button>
+                </div>
+
+                <!-- 隠しフィールド（編集時のID） -->
+                <input type="hidden" id="taskId" name="id">
+            </form>
+        </div>
+    </div>
+
+    <!-- 削除確認モーダル -->
+    <div id="deleteConfirmModal" class="modal" style="display: none;">
+        <div class="modal__overlay"></div>
+        <div class="modal__content modal__content--small">
+            <div class="modal__header">
+                <h2 class="modal__title">タスクを削除</h2>
+            </div>
+
+            <div class="modal__body">
+                <p>このタスクを削除してもよろしいですか？</p>
+                <p class="text-muted">この操作は取り消せません。</p>
+            </div>
+
+            <div class="modal__footer">
+                <button id="cancelDeleteBtn" class="btn btn--secondary">キャンセル</button>
+                <button id="confirmDeleteBtn" class="btn btn--danger">削除</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- トースト通知 -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- JavaScript -->
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,285 @@
+/**
+ * レスポンシブデザイン用メディアクエリ
+ * モバイルファースト設計
+ */
+
+/* ========== モバイル (デフォルト: < 640px) ========== */
+
+/* モバイルでは既に最適化されているため、基本スタイルで対応 */
+
+/* ========== タブレット (>= 640px) ========== */
+
+@media (min-width: 640px) {
+    .container {
+        padding: 0 var(--spacing-6);
+    }
+
+    .header__title {
+        font-size: var(--font-size-4xl);
+    }
+
+    .filters {
+        flex-wrap: nowrap;
+    }
+
+    .task-item__header {
+        align-items: center;
+    }
+
+    .task-item__meta {
+        gap: var(--spacing-4);
+    }
+
+    .modal__content {
+        max-width: 700px;
+    }
+}
+
+/* ========== デスクトップ小 (>= 768px) ========== */
+
+@media (min-width: 768px) {
+    .main {
+        padding: var(--spacing-10) 0;
+    }
+
+    .add-task-section {
+        margin-bottom: var(--spacing-8);
+    }
+
+    .filters-section {
+        padding: var(--spacing-5);
+        margin-bottom: var(--spacing-8);
+    }
+
+    .task-item {
+        padding: var(--spacing-5);
+    }
+
+    .task-item__title {
+        font-size: var(--font-size-xl);
+    }
+
+    .modal__header,
+    .modal__body,
+    .modal__footer,
+    .task-form {
+        padding: var(--spacing-8);
+    }
+}
+
+/* ========== デスクトップ大 (>= 1024px) ========== */
+
+@media (min-width: 1024px) {
+    .container {
+        padding: 0 var(--spacing-8);
+    }
+
+    .filters {
+        justify-content: flex-start;
+    }
+
+    .task-list {
+        gap: var(--spacing-4);
+    }
+
+    .toast-container {
+        top: var(--spacing-8);
+        right: var(--spacing-8);
+    }
+}
+
+/* ========== 超大画面 (>= 1280px) ========== */
+
+@media (min-width: 1280px) {
+    .header__title {
+        font-size: var(--font-size-4xl);
+    }
+
+    .empty-state {
+        padding: var(--spacing-20) var(--spacing-4);
+    }
+}
+
+/* ========== ホバー効果が使用可能なデバイス ========== */
+
+@media (hover: hover) {
+    /* ホバー効果は既に基本スタイルで定義済み */
+}
+
+/* ========== ホバー効果が使用不可能なデバイス（タッチデバイス） ========== */
+
+@media (hover: none) {
+    .btn:hover {
+        transform: none;
+    }
+
+    .task-item:hover {
+        box-shadow: var(--shadow-sm);
+        border-color: var(--color-border);
+    }
+
+    .task-item__category:hover {
+        background-color: var(--color-primary-lighter);
+        color: var(--color-primary-dark);
+    }
+}
+
+/* ========== ダークモード対応（将来の機能拡張用） ========== */
+
+@media (prefers-color-scheme: dark) {
+    /*
+     * ダークモード対応は将来の機能拡張として実装可能
+     * 現在は実装せず、明示的なライトモードを維持
+     */
+}
+
+/* ========== 縮小モーション設定（アクセシビリティ） ========== */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ========== 印刷用スタイル ========== */
+
+@media print {
+    .header {
+        box-shadow: none;
+        border-bottom: 2px solid var(--color-gray-300);
+    }
+
+    .add-task-section,
+    .filters-section,
+    .task-item__actions,
+    .modal,
+    .toast-container {
+        display: none !important;
+    }
+
+    .task-item {
+        page-break-inside: avoid;
+        box-shadow: none;
+        border: var(--border-width) solid var(--color-gray-300);
+    }
+
+    body {
+        background-color: white;
+    }
+}
+
+/* ========== モバイル用の細かい調整 ========== */
+
+@media (max-width: 639px) {
+    .header {
+        padding: var(--spacing-6) 0;
+    }
+
+    .header__title {
+        font-size: var(--font-size-2xl);
+    }
+
+    .header__subtitle {
+        font-size: var(--font-size-sm);
+    }
+
+    .filters {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .filter-group {
+        flex-direction: column;
+        align-items: stretch;
+        gap: var(--spacing-2);
+    }
+
+    .filter-group__label {
+        font-weight: var(--font-weight-semibold);
+    }
+
+    .filter-tabs {
+        width: 100%;
+    }
+
+    .filter-tab {
+        flex: 1;
+        text-align: center;
+    }
+
+    .filter-select {
+        width: 100%;
+    }
+
+    .task-item__header {
+        flex-direction: row;
+    }
+
+    .task-item__meta {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--spacing-2);
+    }
+
+    .task-item__actions {
+        flex-direction: column;
+    }
+
+    .task-item__actions .btn {
+        width: 100%;
+    }
+
+    .modal {
+        padding: var(--spacing-2);
+    }
+
+    .modal__content {
+        max-height: 95vh;
+    }
+
+    .modal__header,
+    .modal__body,
+    .modal__footer,
+    .task-form {
+        padding: var(--spacing-4);
+    }
+
+    .modal__title {
+        font-size: var(--font-size-xl);
+    }
+
+    .form-actions {
+        flex-direction: column-reverse;
+    }
+
+    .form-actions .btn {
+        width: 100%;
+    }
+
+    .toast-container {
+        top: var(--spacing-4);
+        right: var(--spacing-4);
+        left: var(--spacing-4);
+    }
+
+    .toast {
+        max-width: 100%;
+    }
+
+    /* タッチターゲットサイズの最適化（最小44px） */
+    .btn,
+    .filter-tab,
+    .task-item__checkbox {
+        min-height: 44px;
+    }
+
+    .task-item__category {
+        min-height: 32px;
+        display: inline-flex;
+        align-items: center;
+    }
+}
